@@ -137,6 +137,41 @@ To change shortcuts
 3. open the Keyboard Shortcuts
 4. search for "kdb+".
 
+## Standalone language server
+
+The q language server can be used without VS Code, including through an LSP-to-MCP
+bridge. Build and verify it from a clean checkout with the committed npm lockfile:
+
+```sh
+npm ci
+npm run build:server
+npm run verify:standalone
+```
+
+Start the server over standard input/output with the repository-owned launcher:
+
+```sh
+./scripts/q-language-server.js --stdio
+```
+
+The launcher is independent of the current working directory and checks that the
+server bundle, the `web-tree-sitter` runtime, and the q Tree-sitter grammar are
+present before startup. For example, with
+[`mcp-language-server`](https://github.com/isaacphi/mcp-language-server):
+
+```sh
+mcp-language-server \
+  --workspace /absolute/path/to/q-project \
+  --lsp /absolute/path/to/vscode-q/scripts/q-language-server.js \
+  -- --stdio
+```
+
+`npm run vscode:package` uses the locally pinned VSCE tool, performs the same
+standalone smoke test, and includes the launcher and all three runtime artifacts
+in the resulting VSIX. `npm pack` also builds and verifies the standalone server
+before creating an installable npm archive. No globally installed npm tools are
+required.
+
 ## Version Compatibility
 
 To use this extension in an earlier version of vscode.
@@ -157,12 +192,11 @@ To use this extension in an earlier version of vscode.
 	},
 ```
 
-3. run the following commands from this repo folder to get a earlier version compatible package
+3. run the following commands from this repo folder to get an earlier-version-compatible package
 
 ```
-npm i
-sudo npm i -g vsce
-vsce package
+npm install
+npm run vscode:package
 ```
 
 ## Tips

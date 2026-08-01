@@ -1,9 +1,13 @@
 .vscode/**
 .vscode-test/**
 .gitignore
+.npmignore
 .vscode
 node_modules
 src/
+test/
 tsconfig.json
 webpack.config.js
+package-lock.json
+scripts/smoke-standalone.js
 local/

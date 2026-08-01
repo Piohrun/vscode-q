@@ -4,6 +4,7 @@
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const path = require('path');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
 const fs = require('fs');
 
 /**
@@ -53,6 +54,7 @@ const conf = {
 
 const clientConf = {
     ...conf,
+    name: 'client',
     target: 'node',
     entry: {
         client: './src/client/client.ts',
@@ -75,6 +77,7 @@ const clientConf = {
 
 const serverConf = {
     ...conf,
+    name: 'server',
     target: 'node',
     entry: {
         server: './src/server/server.ts',
@@ -95,6 +98,7 @@ const serverConf = {
 
 const qConsoleRendererConf = {
     ...conf,
+    name: 'renderer',
     entry: './src/renderer/index.tsx',
     output: {
         path: path.resolve(__dirname, 'dist'),

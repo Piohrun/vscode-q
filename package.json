@@ -32,6 +32,9 @@
     ],
     "icon": "icon.png",
     "main": "./dist/client.js",
+    "bin": {
+        "q-language-server": "./scripts/q-language-server.js"
+    },
     "activationEvents": [
         "onStartupFinished"
     ],
@@ -41,9 +44,13 @@
         "vscode:publish": "git push && git push --tags && vsce publish",
         "compile": "tsc -p ./",
         "watch": "tsc --watch -p ./",
-        "vscode:prepublish": "webpack --mode production",
+        "build:package": "npm run clean && webpack --mode production --config-name client --config-name server",
+        "build:server": "webpack --mode production --config-name server",
+        "vscode:prepublish": "webpack --mode production && npm run verify:standalone",
         "webpack": "webpack --mode development",
         "webpack-dev": "webpack --mode development --watch",
+        "prepack": "npm run build:package && npm run verify:standalone",
+        "verify:standalone": "node scripts/smoke-standalone.js",
         "test": "jest",
         "test-compile": "tsc -p ./"
     },
@@ -761,6 +768,7 @@
         "@types/vscode-notebook-renderer": "^1.72.1",
         "@types/webpack-env": "^1.18.2",
         "@typescript-eslint/parser": "^6.7.3",
+        "@vscode/vsce": "3.9.2",
         "ag-grid-community": "^29.0.0",
         "babel-jest": "^29.7.0",
         "chart.js": "^4.4.0",
