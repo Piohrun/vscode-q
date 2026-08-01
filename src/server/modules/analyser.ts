@@ -14,11 +14,17 @@ import * as TreeSitterUtil from '../util/tree-sitter';
 
 import fs from 'graceful-fs';
 import klaw from 'klaw';
+import path from 'path';
 import picomatch from 'picomatch';
 
 type nameToSymbolInfo = Map<string, SymbolInformation[]>;
 type nameToCallHierarchy = Map<string, CallHierarchyItem[]>;
 type nameToGlobalId = Map<string, string[]>;
+
+export type WorkspaceAnalysisConfig = {
+    globsPattern?: string[];
+    ignorePattern?: string[];
+};
 
 export type word = {
     type: string,
@@ -204,40 +210,64 @@ export default class Analyzer {
         return symbols;
     }
 
-    public analyzeWorkspace(cfg: { globsPattern: string[]; ignorePattern: string[] }): void {
-        if (this.rootPath && fs.existsSync(this.rootPath)) {
+    public analyzeWorkspace(cfg: WorkspaceAnalysisConfig = {}): Promise<void> {
+        if (!this.rootPath || !fs.existsSync(this.rootPath)) {
+            Analyzer.matchFile = () => false;
+            return Promise.resolve();
+        }
 
-            this.uriToTextDocument = new Map<string, TextDocument>();
-            this.uriToTree = new Map<DocumentUri, Parser.Tree>();
-            this.uriToFileContent = new Map<DocumentUri, string>();
-            this.uriToDefinition = new Map<DocumentUri, nameToSymbolInfo>();
-            this.uriToSymbol = new Map<DocumentUri, string[]>();
-            this.nameToSigHelp = new Map<string, SignatureHelp>();
+        this.uriToTextDocument = new Map<string, TextDocument>();
+        this.uriToTree = new Map<DocumentUri, Parser.Tree>();
+        this.uriToFileContent = new Map<DocumentUri, string>();
+        this.uriToDefinition = new Map<DocumentUri, nameToSymbolInfo>();
+        this.uriToSymbol = new Map<DocumentUri, string[]>();
+        this.uriToSemanticTokes = new Map<DocumentUri, SemanticTokensBuilder>();
+        this.nameToSigHelp = new Map<string, SignatureHelp>();
+        this.uriToCallHierarchy = new Map<string, nameToCallHierarchy>();
+        this.uriToGlobalId = new Map<string, nameToGlobalId>();
+        this.uriToLoadFile = new Map<DocumentUri, string[]>();
 
-            const globsPattern = cfg.globsPattern ?? ['**/src/**/*.q'];
-            const ignorePattern = cfg.ignorePattern ?? ['**/tmp'];
+        const globsPattern = cfg.globsPattern ?? ['**/*.q'];
+        const ignorePattern = cfg.ignorePattern ?? [
+            '**/.git/**',
+            '**/.codegraph/**',
+            '**/node_modules/**',
+            '**/tmp/**',
+        ];
 
-            this.connection.console.info(
-                `Analyzing files matching glob "${globsPattern}" inside ${this.rootPath}`,
-            );
+        this.connection.console.info(
+            `Analyzing files matching glob "${globsPattern}" inside ${this.rootPath}`,
+        );
 
-            const lookupStartTime = Date.now();
-            const getTimePassed = (): string =>
-                `${(Date.now() - lookupStartTime) / 1000} seconds`;
+        const lookupStartTime = Date.now();
+        const getTimePassed = (): string =>
+            `${(Date.now() - lookupStartTime) / 1000} seconds`;
 
-            const ignoreMatch = picomatch(ignorePattern);
-            const includeMatch = picomatch(globsPattern);
-            Analyzer.matchFile = (test) => !ignoreMatch(test) && includeMatch(test);
-            const qSrcFiles: string[] = [];
-            klaw(this.rootPath, { filter: item => !ignoreMatch(item) })
+        const ignoreMatch = picomatch(ignorePattern);
+        const includeMatch = picomatch(globsPattern);
+        const workspaceRelativePath = (filepath: string): string =>
+            path.relative(this.rootPath as string, filepath).split(path.sep).join('/');
+        Analyzer.matchFile = (test) => {
+            const relativePath = workspaceRelativePath(test);
+            return !ignoreMatch(relativePath) && includeMatch(relativePath);
+        };
+        const qSrcFiles: string[] = [];
+        this.analyzeServerCache('');
+
+        return new Promise(resolve => {
+            klaw(this.rootPath as string, {
+                filter: filepath => !ignoreMatch(workspaceRelativePath(filepath)),
+            })
                 .on('error', (err: Error, _item: klaw.Item) => {
                     this.connection.console.warn(err.message);
                 })
-                .on('data', item => { if (includeMatch(item.path)) qSrcFiles.push(item.path); })
+                .on('data', item => {
+                    if (Analyzer.matchFile(item.path)) qSrcFiles.push(item.path);
+                })
                 .on('end', () => {
                     if (qSrcFiles.length == 0) {
                         this.connection.console.warn(
-                            `Failed to find any source files using the glob "${globsPattern}". Some feature will not be available.`,
+                            `Failed to find any source files using the glob "${globsPattern}". Some features will not be available.`,
                         );
                     } else {
                         this.connection.console.info(
@@ -249,11 +279,9 @@ export default class Analyzer {
 
                         this.connection.console.info(`Analyzing took ${getTimePassed()}`);
                     }
-
+                    resolve();
                 });
-            this.analyzeServerCache('');
-        }
-
+        });
     }
 
     public analyzeLoadFiles(uri: DocumentUri): void {

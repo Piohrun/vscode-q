@@ -7,7 +7,7 @@ import {
     SemanticTokens, SemanticTokensParams, ServerCapabilities, SignatureHelp, SignatureHelpParams, SymbolInformation, SymbolKind, TextDocumentPositionParams, TextDocuments, TextDocumentSyncKind, TextEdit, WorkspaceEdit, WorkspaceSymbolParams
 } from 'vscode-languageserver/node';
 import { URI } from 'vscode-uri';
-import Analyzer, { word } from './modules/analyser';
+import Analyzer, { word, WorkspaceAnalysisConfig } from './modules/analyser';
 import CallHierarchyProvider from './modules/call-hierarchy-provider';
 import { buildInFs } from './util/build-in-fs';
 import { initializeParser } from './util/parser';
@@ -45,7 +45,9 @@ export default class LangServer {
         this.connection.onRenameRequest(this.onRenameRequest.bind(this));
         this.connection.onSignatureHelp(this.onSignatureHelp.bind(this));
         this.connection.onNotification('analyzeServerCache', (code => this.analyzer.analyzeServerCache(code)));
-        this.connection.onNotification('analyzeSourceCode', (cfg => this.analyzer.analyzeWorkspace(cfg)));
+        this.connection.onNotification('analyzeSourceCode', (cfg: WorkspaceAnalysisConfig) => {
+            void this.analyzer.analyzeWorkspace(cfg);
+        });
         this.connection.onNotification('prepareOnHover', (hoverItems => this.generateHoverMap(hoverItems)));
         this.connection.onRequest('onQueryBlock', (params => this.onQueryBlock(params)));
 
@@ -59,15 +61,17 @@ export default class LangServer {
 
     public static async initialize(
         connection: Connection,
-        { workspaceFolders }: InitializeParams,
+        params: InitializeParams,
     ): Promise<LangServer> {
-        const workspaceFolder = workspaceFolders ? workspaceFolders[0].uri : '';
+        const workspaceFolder = params.workspaceFolders?.[0]?.uri
+            ?? params.rootUri
+            ?? (params.rootPath ? URI.file(params.rootPath).toString() : '');
         connection.console.info(`Initializing q Lang Server at ${workspaceFolder}`);
         console.info(`Initializing q Lang Server at ${workspaceFolder}`);
         const parser = await initializeParser();
-        return Analyzer.fromRoot(connection, workspaceFolder, parser).then(
-            analyzer => { return new LangServer(connection, analyzer); }
-        );
+        const analyzer = await Analyzer.fromRoot(connection, workspaceFolder, parser);
+        await analyzer.analyzeWorkspace();
+        return new LangServer(connection, analyzer);
     }
 
 

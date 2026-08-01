@@ -4,6 +4,23 @@
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const path = require('path');
+const fs = require('fs');
+
+/**
+ * web-tree-sitter resolves its runtime relative to the emitted server bundle.
+ * VS Code extension packaging used to provide this file indirectly, but the
+ * standalone language-server entrypoint does not. Copy it on every build so
+ * `node dist/server.js --stdio` is self-contained and deterministic.
+ */
+class CopyTreeSitterRuntimePlugin {
+    apply(compiler) {
+        compiler.hooks.afterEmit.tap('CopyTreeSitterRuntimePlugin', () => {
+            const source = require.resolve('web-tree-sitter/tree-sitter.wasm');
+            const target = path.resolve(__dirname, 'dist/tree-sitter.wasm');
+            fs.copyFileSync(source, target);
+        });
+    }
+}
 
 const conf = {
     node: {
@@ -73,6 +90,7 @@ const serverConf = {
     resolve: {
         extensions: ['.ts', '.js'],
     },
+    plugins: [new CopyTreeSitterRuntimePlugin()],
 };
 
 const qConsoleRendererConf = {
