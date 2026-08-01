@@ -77,6 +77,29 @@ export default class Analyzer {
      * Find all the definition locations
      */
     public getDefinitionByUriWord(uri: string, word: word): Location[] {
+        return this.getDefinitionSymbolsByUriWord(uri, word).map(s => s.location);
+    }
+
+    /**
+     * Return a compact source-backed description for a user-defined symbol.
+     * The fully qualified symbol name is retained even when q source defines
+     * it inside a namespace using a local name.
+     */
+    public getHoverByUriWord(uri: string, word: word): string | undefined {
+        const symbol = this.getDefinitionSymbolsByUriWord(uri, word)[0];
+        if (!symbol) return undefined;
+
+        const document = this.uriToTextDocument.get(symbol.location.uri);
+        if (!document) return undefined;
+
+        const source = document.getText(symbol.location.range).trim();
+        if (source === '') return undefined;
+
+        const signature = this.nameToSigHelp.get(symbol.name)?.signatures[0]?.label;
+        return `/ ${signature ?? symbol.name}\n${source}`;
+    }
+
+    private getDefinitionSymbolsByUriWord(uri: string, word: word): SymbolInformation[] {
         let symbols: SymbolInformation[] = [];
 
         // search local id for current file, current function
@@ -92,7 +115,7 @@ export default class Analyzer {
                 symbols.push(...nameToSymInfo.get(word.text) || []);
             });
 
-        return symbols.map(s => s.location);
+        return symbols;
     }
 
     /**
@@ -337,6 +360,8 @@ export default class Analyzer {
                         TreeSitterUtil.range(n),
                         'Failed to parse expression',
                         DiagnosticSeverity.Error,
+                        undefined,
+                        'q-lang-server',
                     ),
                 );
                 return;
@@ -412,6 +437,8 @@ export default class Analyzer {
                             TreeSitterUtil.range(n),
                             'Missing a semicolon',
                             DiagnosticSeverity.Hint,
+                            undefined,
+                            'q-lang-server',
                         ),
                     );
                 }
@@ -474,6 +501,8 @@ export default class Analyzer {
                         TreeSitterUtil.range(node),
                         `Syntax error: expected "${node.type}" somewhere in the file`,
                         DiagnosticSeverity.Warning,
+                        undefined,
+                        'q-lang-server',
                     ),
                 );
             } else if (node.hasError()) {

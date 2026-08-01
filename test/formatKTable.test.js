@@ -6,10 +6,10 @@ test('no null', () => {
     const queryResult = JSON.parse(fileContent);
     const formatedResult = formatKTable(queryResult);
     expect(formatedResult.data).toStrictEqual({
-        timestamp: ['2022-07-16T23:42:04.124'],
-        month: ['2022-07'],
-        date: ['2022-07-16'],
-        datetime: ['2022-07-16T23:42:04.124'],
+        timestamp: ['2022.07.16D23:42:04.124'],
+        month: ['2022.07m'],
+        date: ['2022.07.16'],
+        datetime: ['2022.07.16D23:42:04.124'],
         timespan: ['23:42:04.124'],
         minute: ['23:42'],
         second: ['23:42:04'],
@@ -21,7 +21,7 @@ test('with nulls', () => {
     const queryResult = JSON.parse(fileContent);
     const formatedResult = formatKTable(queryResult);
     expect(formatedResult.data).toStrictEqual({
-        datetime: ['2022-07-16T23:42:18.758', 'Invalid Date'],
-        date: ['2022-07-16', 'Invalid Date'],
+        datetime: ['2022.07.16D23:42:18.758', 'Invalid Date'],
+        date: ['2022.07.16', 'Invalid Date'],
     });
 });

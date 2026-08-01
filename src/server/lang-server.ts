@@ -108,9 +108,9 @@ export default class LangServer {
     // todo - when add more rules, extract to a package
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     private onDidChangeContent(change: any) {
-        this.analyzer.analyzeDoc(change.document.uri, change.document);
+        const diagnostics = this.analyzer.analyzeDoc(change.document.uri, change.document);
         this.analyzer.analyzeLoadFiles(change.document.uri);
-        const diagnostics = this.validateTextDocument(change.document);
+        diagnostics.push(...this.validateTextDocument(change.document));
         // Send the computed diagnostics to VSCode.
         this.connection.sendDiagnostics({ uri: change.document.uri, diagnostics });
     }
@@ -123,6 +123,7 @@ export default class LangServer {
                 case FileChangeType.Deleted:
                     this.connection.console.info(`Removing ${event.uri} from cache`);
                     this.analyzer.remove(event.uri);
+                    this.connection.sendDiagnostics({ uri: event.uri, diagnostics: [] });
                     break;
                 default:
                     changedFiles.push(event.uri);
@@ -133,8 +134,11 @@ export default class LangServer {
             if (!Analyzer.matchFile(filepath))
                 return;
             try {
-                this.analyzer.analyzeDoc(file, TextDocument.create(file, 'q', 1, fs.readFileSync(filepath, 'utf8')));
+                const document = TextDocument.create(file, 'q', 1, fs.readFileSync(filepath, 'utf8'));
+                const diagnostics = this.analyzer.analyzeDoc(file, document);
                 this.analyzer.analyzeLoadFiles(file);
+                diagnostics.push(...this.validateTextDocument(document));
+                this.connection.sendDiagnostics({ uri: file, diagnostics });
             } catch (error) {
                 this.connection.console.warn(`Cannot analyze ${file}`);
             }
@@ -342,6 +346,16 @@ export default class LangServer {
                 value: this.hoverMap.get(word.text) ?? ''
             };
             return { contents: content };
+        }
+
+        const userDefinedHover = this.analyzer.getHoverByUriWord(params.textDocument.uri, word);
+        if (userDefinedHover) {
+            return {
+                contents: {
+                    language: 'q',
+                    value: userDefinedHover,
+                },
+            };
         }
 
         return null;
