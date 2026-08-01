@@ -1,251 +1,287 @@
-# q Professional
+# vscode-q
 
-## Quick start
+This plugin is put into **maintenance** mode, which means I will not do any active development for it. All new features will be implemented for [vscode-k-pro](https://marketplace.visualstudio.com/items?itemName=jshinonome.vscode-k-pro).
 
-1. Open the **q Professional** activity bar panel and add a process (**Add Process**).
-2. Run **Connect to Process** from the Command Palette (<kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>p</kbd>).
-3. Open a `.q` or `.k` file and press <kbd>ctrl</kbd>+<kbd>r</kbd> to query the current selection.
+[![](https://img.shields.io/visual-studio-marketplace/v/jshinonome.vscode-q?labelColor=4a148c&color=9c27b0&style=flat)](https://marketplace.visualstudio.com/items?itemName=jshinonome.vscode-q)
+[![](https://img.shields.io/visual-studio-marketplace/i/jshinonome.vscode-q?labelColor=4a148c&color=9c27b0&style=flat)](https://marketplace.visualstudio.com/items?itemName=jshinonome.vscode-q)
+[![](https://img.shields.io/visual-studio-marketplace/d/jshinonome.vscode-q?labelColor=4a148c&color=9c27b0&style=flat)](https://marketplace.visualstudio.com/items?itemName=jshinonome.vscode-q)
+[![Join the chat at https://gitter.im/vscode-q/community](https://badges.gitter.im/vscode-q/community.svg)](https://gitter.im/vscode-q/community?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
 
-Use **Switch Query Mode** to change between Console, Grid, and Visualization output.
+This extension provides q language support:
 
-## Features
+- q syntaxes
+- q notebook(\*.qnb)
+- server list group by tags
+- server explorer
+- query grid powered by [ag-grid-community](https://www.ag-grid.com/) & [chart.js](https://www.chartjs.org/)
+- query visualization powered by [perspective](https://perspective.finos.org/)
+- language server powered by [tree-sitter](https://tree-sitter.github.io/tree-sitter/)
+  - rename symbol (F2)
+  - go to definition (F12)
+  - go to reference (Shift+F12)
+  - workspace symbol (Ctrl+T)
+  - document highlight
+  - document symbol (Ctrl+Shift+O)
+  - completion
+    - identifiers defined in code
+    - identifiers defined on kdb+ process
+    - column names define on kdb+ process
+  - completion resolve
+  - signature help
+  - semantic highlight
+  - call hierarchy
 
-### Editor
+See the [change log](https://github.com/jshinonome/vscode-q/blob/master/CHANGELOG.md).
 
-- Syntax highlighting for **q** and **k**
-- **q notebook** (`*.qnb`) with Console, Grid, and Visualization cell output
-- Process tree grouped by tags
-- Process Explorer for live server variables
-- Query History
+## Demo
 
-### Query modes
+[![Introduction to vscode-q](https://img.youtube.com/vi/-k6lx5ePo70/0.jpg)](https://www.youtube.com/watch?v=-k6lx5ePo70)
 
-- **Console** — text output in an output channel (default)
-- **Grid** — filter and sort tables in a webview ([ag-grid-community](https://www.ag-grid.com/) & [plotly](https://plotly.com/javascript/)); nanosecond timestamp precision
-- **Visualization** — pivot and virtualize tables ([perspective](https://perspective.finos.org/)); millisecond timestamp precision
-
-### Language server
-
-Powered by [tree-sitter](https://tree-sitter.github.io/tree-sitter/). Works offline on local source files.
-
-- **Linter** and **formatter**
-- Rename symbol (<kbd>F2</kbd>)
-- Go to definition (<kbd>F12</kbd>)
-- Go to references (<kbd>shift</kbd>+<kbd>F12</kbd>)
-- Workspace symbol (<kbd>ctrl</kbd>+<kbd>T</kbd>)
-- Document highlight and document symbol (<kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>O</kbd>)
-- Completion (local identifiers, kdb+ process symbols, column names)
-- Completion resolve, signature help, semantic highlights, call hierarchy
-
-See the [changelog](https://github.com/jshinonome/vscode-q-pro/blob/master/CHANGELOG.md).
-
-For Neovim setup using the standalone language server, see [neovim.md](neovim.md).
+[Introduction to vscode-q](https://www.youtube.com/watch?v=-k6lx5ePo70)
 
 ## Configuration
 
-- **User settings:** <kbd>ctrl</kbd>+<kbd>,</kbd>, then filter by `q-pro`.
-- **Workspace settings:** Command Palette → `Preferences: Open Workspace Settings`, then filter by `q-pro`.
+- To configure globally, type <kbd>ctrl</kbd>+<kbd>,</kbd> to open Settings and change the following values.
+- To configure for workspace, type <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>p</kbd>, call `Preferences: Open Workspace Settings` and change the following values.
 
-| configuration                               | type    | default value                          | description                                                                                        |
-| ------------------------------------------- | ------- | -------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `q-lang-server.sourceFiles.includeGlob`     | array   | `["**/src/**/*.q","**/src/**/*.k"]`    | globs for source files to analyze                                                                  |
-| `q-lang-server.sourceFiles.ignoreGlob`      | array   | `["**/build/**","**/node_modules/**"]` | globs to exclude from analysis                                                                     |
-| `q-lang-server.trace.server`                | string  | `off`                                  | LSP trace level: `off`, `messages`, or `verbose`                                                   |
-| `q-processes.cfg.queryMode`                 | string  | `Console`                              | query mode: `Console`, `Grid`, or `Visualization`                                                  |
-| `q-processes.cfg.queryGridDecimals`         | number  | `3`                                    | decimal places in Grid mode                                                                        |
-| `q-discovery-server.cfg.refreshInterval`    | number  | `30`                                   | discovery server refresh interval (minutes)                                                        |
-| `q-terminal.cfg.qBinary`                    | string  | `q`                                    | q executable name or full path                                                                     |
-| `q-terminal.cfg.envPath`                    | string  | `''`                                   | environment file (relative or absolute path)                                                       |
-| `q-process-explorer.cfg.prevQueryLimit`     | number  | `5`                                    | preview query limit in Process Explorer                                                            |
-| `q-process-explorer.cfg.autoRefresh`        | boolean | `false`                                | auto-refresh Process Explorer                                                                      |
-| `q-process-explorer.cfg.excludedNamespaces` | array   | `["q","Q","h","j","o","s"]`            | namespaces excluded from Process Explorer                                                          |
-| `q-output.cfg.autoClear`                    | boolean | `false`                                | clear output before each query                                                                     |
-| `q-output.cfg.ignoreNullReturn`             | boolean | `false`                                | suppress null returns in non-Console modes                                                         |
-| `q-output.cfg.includeQuery`                 | boolean | `false`                                | include the query text in output                                                                   |
-| `q-output.cfg.consoleSize`                  | string  | `'50 160'`                             | console size for table output                                                                      |
-| `q-kuki.kukiRoot`                           | string  | `''`                                   | path to kuki root for additional built-in function analysis (defaults to `~/kuki` or `$KUKI_PATH`) |
+| configuration                      | type    | default value                    | description                                |
+| ---------------------------------- | ------- | -------------------------------- | ------------------------------------------ |
+| q-server.sourceFiles.globsPattern  | array   | `["**/src/**/*.q"]`              | source folder to be included               |
+| q-server.sourceFiles.ignorePattern | array   | `["**/build","**/node_modules"]` | folder to be excluded                      |
+| q-client.queryMode                 | string  | `Console`                        | query mode, Console, Grid or Visualization |
+| q-client.queryGrid.decimals        | number  | `3`                              | decimals in q grid                         |
+| q-client.term.qBinary              | string  | `q`                              | q executable file or full path             |
+| q-client.term.envPath              | string  | `''`                             | environment file relative or absolute path |
+| q-client.expl.prevQueryLimit       | string  | `5`                              | q explorer preview query limit             |
+| q-client.expl.autoRefresh          | boolean | `false`                          | q explorer auto refresh                    |
+| q-client.expl.excludedNamespaces   | array   | `["q","Q","j","o","h"]`          | namespaced to be excluded from q explorer  |
+| q-client.output.autoClear          | boolean | `false`                          | Auto Clear Output                          |
+| q-client.output.includeQuery       | boolean | `false`                          | Include Query in Output                    |
+| q-client.output.consoleSize        | string  | `'36 180'`                       | Console Size for Output                    |
 
-Process lists can be imported and exported via `kest.json` ([schema](schemas/kest.json)). kuki configuration uses `kuki.json` ([schema](schemas/kuki.json)).
+## q Language Server(local server, no connection to the internet)
 
-## Language server
+The server will analyze q source files in all 'src' folder. Insert ';' to indicated end of statement if necessary.
 
-The offline language server analyzes q and k files matched by `q-lang-server.sourceFiles.includeGlob`. To improve parsing accuracy, add `;` to mark the end of a statement when needed.
+## Notebook
 
-### Linter and formatter directives
+Files with postfix \*.qnb are using notebook feature. There are 2 output mode for q notebook, switch to following query mode for different output format
 
-- `// q-lang-server-ignore-linter` — ignore linter for the following block
-- `// q-lang-server-ignore-formatter` — ignore formatter for the following block
+- q Console -> notebook console
+- q Grid -> notebook html
+- q Visualization -> notebook html
 
-## q Notebook
+## Server List
 
-Files with the `.qnb` extension use the notebook feature. Output format follows the active query mode:
+List servers, click to switch server. Generate tree structure from tags.
 
-| Query mode    | Notebook output  |
-| ------------- | ---------------- |
-| Console       | notebook console |
-| Grid          | notebook HTML    |
-| Visualization | notebook HTML    |
+Special tag color:
 
-Per-cell directives can override the global query mode: `// @console`, `// @grid`, `// @chart <type>`.
+- green: dev, development
+- blue: uat
+- red: prd, prod.
 
-### Charts
+![server-list](assets/demo/server-list.png)
 
-In Grid or Visualization mode, add a chart directive as the first comment in a cell and execute:
+## Discovery Server
 
-```
-// @chart lines
-([] date: .z.D + til 10; price: 100?1.0)
-```
+The url should be a REST API endpoint, which returns a list of `{host:string, port:number, label:string}`. The returned list will be added to Server List, but it won't be saved.
 
-Supported chart types: `lines`, `bar`, `scatter`, `histogram`, `heatmap`.
+## Server Explorer
 
-Optional directives (one per line, after the chart type):
+List variables defined on the active server.
 
-| Directive  | Example              | Description                                |
-| ---------- | -------------------- | ------------------------------------------ |
-| `@height`  | `// @height 400`     | chart height in pixels (default 600)       |
-| `@width`   | `// @width 900`      | chart width in pixels (default 800)        |
-| `@title`   | `// @title my_chart` | chart title                                |
-| `@barmode` | `// @barmode stack`  | bar/histogram mode: `group`, `stack`, etc. |
+## Query Mode
 
-Limitations:
+Type <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>p</kbd> and call `kdb+/q ext: Switch Query Mode` to switch Query Console.
 
-- the first non-numeric column is used as the label
-- up to 9 series in line, bar, and histogram charts
-- up to 4 series pairs in scatter charts
+### Query View
 
-See [examples/chart.qnb](examples/chart.qnb) for full examples.
+The query view, powered by [perspective](https://perspective.finos.org/), can pivot and virtualize table data. In Query View mode, only table will be showed in a webview, but other result will still be in output. It will limit to 1000 rows when query a table, click the **flame** in **q Ext** panel , or call `kdb+/q ext: Toggle Unlimited Query`, to remove 1000 rows limit. Be noted that, Query View only support millisecond precision. Use **Query Grid**, if you need nanosecond precision.
 
-## Panels
+### Query Grid
 
-Open the **q Professional** activity bar to access these views.
+The query grid, powered by [ag-grid-community](https://www.ag-grid.com/) and [chart.js](https://www.chartjs.org/), can filter and sort table data. In Query Grid mode, only table will be showed in a webview, but other result will still be in output. It will limit to 1000 rows when query a table, click the **flame** in **q Ext** panel , or call `kdb+/q ext: Toggle Unlimited Query`, to remove 1000 rows limit.
 
-### Processes
+### Query Console(default)
 
-Lists configured processes; click to switch the active connection. Processes are grouped into a tree by tags.
+Output just like q console to an output channel. The console size is set to the same as q http size. Use `system "C rows columns"` to change console size.
 
-Tag colors:
+### History View
 
-- green — `dev`, `development`
-- blue — `uat`
-- red — `prd`, `prod`
-
-Use **Import Processes** / **Export Processes** to share process lists via `kest.json`.
-
-### Discovery Server
-
-Configure a REST API endpoint that returns a list of `{host: string, port: number, label: string}`. Discovered processes appear in the Processes panel but are not saved to disk.
-
-### Process Explorer
-
-Lists variables defined on the active kdb+ process. Use **Preview** to run a short query against a variable (limited by `prevQueryLimit`).
-
-### Query History
-
-Records executed queries. Use **Rerun Query History** to repeat a past query.
-
-## Query modes
-
-Run **Switch Query Mode** from the Command Palette to cycle modes, or set `q-processes.cfg.queryMode` in settings.
-
-### Visualization
-
-Powered by [perspective](https://perspective.finos.org/). Tables are shown in a webview; other result types still appear in the output channel. Table queries are limited to 10,000 rows by default. Click the **flame** icon in the Processes panel, or run **Toggle Unlimited Query**, to remove the limit. Note that Visualization supports millisecond timestamp precision only.
-
-### Grid
-
-Powered by [ag-grid-community](https://www.ag-grid.com/) and [plotly](https://plotly.com/javascript/). Tables are shown in a webview; other result types still appear in the output channel. Table queries are limited to 10,000 rows by default — use the **flame** icon or **Toggle Unlimited Query** to remove the limit. Grid supports nanosecond timestamp precision.
-
-### Console (default)
-
-Writes results to an output channel. Set **Console Size for Output** (`q-output.cfg.consoleSize`) to control table formatting. For non-table output, use `system "c rows columns"` in q.
+Record query histories.
 
 ## Commands
 
-All commands are under the **q-pro** category in the Command Palette (<kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>p</kbd>).
+### Connect q Sever
 
-| Command                              | Description                                      |
-| ------------------------------------ | ------------------------------------------------ |
-| Connect to Process                   | connect to the selected process                  |
-| Disconnect to Process                | disconnect from the active process               |
-| Switch Query Mode                    | cycle Console → Grid → Visualization             |
-| Toggle Unlimited Query               | remove the 10,000-row table limit                |
-| Abort Current Query                  | stop the running query                           |
-| Add / Edit / Delete Process          | manage process entries                           |
-| Import / Export Processes            | load or save `kest.json`                         |
-| Tag Process                          | assign tags to a process                         |
-| Refresh Processes                    | reload the process list                          |
-| Add / Edit / Delete Discovery Server | manage discovery endpoints                       |
-| Reload Discovery Server              | refresh discovered processes                     |
-| Refresh Process Explorer             | reload variables from the active process         |
-| Toggle Auto Refresh                  | enable periodic Process Explorer refresh         |
-| Preview                              | run a preview query on a Process Explorer item   |
-| Insert Active Connection Label       | insert the active connection label at the cursor |
-| Export Notebook                      | export the current q notebook                    |
-| Run Code from Terminal               | execute code from an integrated terminal         |
-| Settings                             | open q-pro settings                              |
-| Rerun Query History                  | repeat a query from history                      |
+Type <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>p</kbd> and call `kdb+/q ext: Connect to q Server` to connect to a q server.
+
+## Formatter
+
+Append space to `},],)` by formatting the file. Turn on `Editor: Format On Save` to automatically append space.
 
 ## Shortcuts
 
-Default keybindings (when editing q files):
+- <kbd>ctrl</kbd>+<kbd>q</kbd>: query current line
+- <kbd>ctrl</kbd>+<kbd>r</kbd>: query selection
+- <kbd>ctrl</kbd>+<kbd>e</kbd>: query block
+- <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>q</kbd>: send current line to terminal
+- <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>r</kbd>: send selection to terminal
+- <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>e</kbd>: send block to terminal
 
-| Shortcut                                      | Action                        |
-| --------------------------------------------- | ----------------------------- |
-| <kbd>ctrl</kbd>+<kbd>q</kbd>                  | query current line            |
-| <kbd>ctrl</kbd>+<kbd>r</kbd>                  | query selection               |
-| <kbd>ctrl</kbd>+<kbd>e</kbd>                  | query block                   |
-| <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>q</kbd> | send current line to terminal |
-| <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>r</kbd> | send selection to terminal    |
-| <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>e</kbd> | send block to terminal        |
+To change shortcuts
 
-To customize shortcuts:
+1. type <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>p</kbd>
+2. input "shortcut"
+3. open the Keyboard Shortcuts
+4. search for "kdb+".
 
-1. <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>p</kbd> → **Preferences: Open Keyboard Shortcuts**
-2. Search for `q-pro`
+## Standalone language server
+
+The q language server can be used without VS Code, including through an LSP-to-MCP
+bridge. Build and verify it from a clean checkout with the committed npm lockfile:
+
+```sh
+npm ci
+npm run build:server
+npm run verify:standalone
+```
+
+Start the server over standard input/output with the repository-owned launcher:
+
+```sh
+./scripts/q-language-server.js --stdio
+```
+
+The launcher is independent of the current working directory and checks that the
+server bundle, the `web-tree-sitter` runtime, and the q Tree-sitter grammar are
+present before startup. For example, with
+[`mcp-language-server`](https://github.com/isaacphi/mcp-language-server):
+
+```sh
+mcp-language-server \
+  --workspace /absolute/path/to/q-project \
+  --lsp /absolute/path/to/vscode-q/scripts/q-language-server.js \
+  -- --stdio
+```
+
+`npm run vscode:package` uses the locally pinned VSCE tool, performs the same
+standalone smoke test, and includes the launcher and all three runtime artifacts
+in the resulting VSIX. `npm pack` also builds and verifies the standalone server
+before creating an installable npm archive. No globally installed npm tools are
+required.
+
+## Version Compatibility
+
+To use this extension in an earlier version of vscode.
+
+1. git clone this repo
+2. change 'vscode' of 'engine' in the package.json and '@types/vscode' of devDependencies to target version 1.\*\*
+
+```
+...
+	"engines": {
+		"vscode": "^1.**.*"
+	},
+...
+	"devDependencies": {
+...
+		"@types/vscode": "^1.**.*",
+...
+	},
+```
+
+3. run the following commands from this repo folder to get an earlier-version-compatible package
+
+```
+npm install
+npm run vscode:package
+```
 
 ## Tips
 
-### Enable auto-scrolling for the output channel
+### Enable Auto Scrolling for Output Channel
 
-1. <kbd>ctrl</kbd>+<kbd>,</kbd> → disable **Output › Smart Scroll**.
-2. Click the lock icon at the top-right of the output channel to enable auto-scrolling.
+1. Type <kdb>ctrl</kdb>+<kdb>comma(,)</kdb>, open Settings, disable `Output>Smart Scroll`.
+2. Turn on Auto Scrolling by clicking a small locker icon on the right top of output channel.
 
-### Disable word wrap in q Console output
+### Disable Word Wrap in q Console of Output
 
-Command Palette → **Preferences: Open User Settings (JSON)**, then add:
+Type <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>p</kbd>, call `Open Setting(Json)`, and add following configuration.
 
-```json
-"[q-console]": {
-    "editor.wordWrap": "off"
-}
+```
+    "[Log]": {
+        "editor.wordWrap": "off"
+    }
 ```
 
-### Highlight ATTENTION and TODO comments
+### No Color in q Output
 
-Command Palette → **Preferences: Open User Settings (JSON)**, then add:
+There may be a conflict with other extensions. Disable or uninstall them and try again.
 
-```json
-"editor.tokenColorCustomizations": {
-    "textMateRules": [
-        {
-            "scope": "comment.line.attention",
-            "settings": {
-                "fontStyle": "italic",
-                "foreground": "#B71C1C"
+### Enable Highlight for Attention And TODO of comments
+
+![comment-highlight](assets/demo/comment-highlight.png)
+
+Type <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>p</kbd>, call `Open Setting(Json)`, and add following configuration.
+
+```
+    "editor.tokenColorCustomizations": {
+        "textMateRules": [
+            {
+                "scope":"comment.line.attention",
+                "settings": {
+                    "fontStyle": "italic",
+                    "foreground": "#B71C1C"
+                }
+            },
+            {
+                "scope":"comment.line.todo",
+                "settings": {
+                    "fontStyle": "italic",
+                    "foreground": "#2E7D32"
+                }
             }
-        },
-        {
-            "scope": "comment.line.todo",
-            "settings": {
-                "fontStyle": "italic",
-                "foreground": "#2E7D32"
-            }
-        }
-    ]
-}
+        ]
+    }
 ```
 
-### Special connection comment
+### Special Comment
 
-Evaluating a comment line like `/<=> quant,prod,local-1800` connects to the process labeled `quant,prod,local-1800`. Use **Insert Active Connection Label** to insert the label of the currently active connection.
+Querying comment line `/<=> quant,prod,local-1800` will connect to `quant,prod,local-1800`.
+Type <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>p</kbd>, call `kdb+/q ext Insert Active Connection Label` to insert active connection label.
+
+### Customized Authentication
+
+refer to [vscode-q-auth](https://github.com/jshinonome/vscode-q-auth)
+
+## Packages
+
+Special thanks to the following packages.
+
+- [node-q](https://github.com/michaelwittig/node-q)
+- [perspective](https://github.com/finos/perspective/)
+- [tree-sitter](https://github.com/tree-sitter/tree-sitter)
+- [ag-grid-community](https://www.ag-grid.com/)
+
+## Reference
+
+- https://github.com/simongarland/vim
+- https://github.com/quintanar401/language-kdb-q
+- https://github.com/tree-sitter/tree-sitter-javascript
+- https://github.com/bash-lsp/bash-language-server
+- https://github.com/RandomFractals/vscode-data-preview
+
+## Recommended Packages
+
+- [Theme: Dracula](https://marketplace.visualstudio.com/items?itemName=dracula-theme.theme-dracula)
+- [Font : Fira Code](https://github.com/tonsky/FiraCode)
+
+## Contributing
+
+If you'd like to contribute to this extension, please read the [contributing guidelines](https://github.com/jshinonome/vscode-q/blob/master/CONTRIBUTING.md).
+
+## License
+
+[GPL-3.0 license](https://github.com/jshinonome/vscode-q/blob/master/LICENSE)

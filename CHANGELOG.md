@@ -1,311 +1,729 @@
-## 5.0.0
-
-### Features
-
-- migrate grid, visualization, and chart views to webpack-bundled Preact/ESM components
-- remove `assets/view` dependency — all view logic now in `src/webview/*.tsx`
-- add key column header coloring in grid view
-- apply q-console grammar to output channel
-
-### Bug Fixes
-
-- fix process tree icon not updating on connection change
-- fix Perspective `timestamp` type mapping (use `datetime`)
-- fix q-console tmLanguage scopeName mismatch
-
-## 3.4.1
-
-### Changes
-
-- q lang server: reduce range of unexpected error
-
-## 3.3.3
-
-### Feature
-
-- q lang server
-  - // q-lang-server-ignore-linter: ignore linter for the following block of code
-  - // q-lang-server-ignore-formatter: ignore formatter for the following block of code
-
-## 3.3.2
-
-### Feature
-
-- q notebook: allow @chart/grid/console to overwrite query mode
-
-## 3.3.0
-
-### Features
-
-- q notebook: add chart in grid/Visualization mode
-
-### Bug Fixes
-
-- q notebook: allow null return
-- grid: enable click to download chart
+# change log
 
 ## 3.2.1
 
-### Bug Fixes
+### fixed
 
-- q lang server: reanalyze active editor's document
-
-## 3.2.0
-
-### Bug Fixes
-
-- q lang server: not insert semicolon for system command
-
-### Changes
-
-- q lang server: better error message for missing "from"
-
-## 3.1.9
-
-### Changes
-
-- q lang server: remove function name from signature help
-
-## 3.1.8
-
-### Features
-
-- q lang server: add .Q.fpn
-
-### Changes
-
-- add process: async preload source code
+- lang server: Request textDocument/documentSymbol failed
 
 ## 3.1.7
 
-### Bug Fixes
+### fixed
 
-- q lang server
-  - fix a format bug
-  - analyze kuki q source codes
-
-## 3.1.6
-
-### Bug Fixes
-
-- q lang server: add q-pro-ignore to skip formatting
-
-## 3.1.5
-
-### Changes
-
-- insert comment line if over 80 chars
-- comment uses two slashes
+- lang server: support vscode 1.82.0+
 
 ## 3.1.4
 
-### Bug Fixes
+### added
 
-- formatter: stop formatting undefine
+- q syntax: support multiple lines string
+- discovery server: require authentication option
 
 ## 3.1.3
 
-### Bug Fixes
+### fixed
 
-- formatter: stop inserting space before "-" when it is adjacent to the previous expression
-- notebook: ignore last semicolon
-
-## 3.1.2
-
-### Bug Fixes
-
-- lint: projection null
-
-## 3.1.1
-
-### Changes
-
-- formatter: add more spaces
+- q notebook: text output
 
 ## 3.1.0
 
-### Bug Fixes
+### changed
 
-- lint
-  - allow k operator in list
-  - remove diagnostics when close file
-
-## 3.0.7
-
-### Bug Fixes
-
-- language server: signature help
-
-- formatter: indent
-
-- lint
-  - detect length mismatch for dictionaries
-  - support functional update
+- replace "ERROR" with "3RR0R"
 
 ## 3.0.5
 
-### Features
+### added
 
-- lint
-  - detect length mismatch for dictionaries
-  - support functional update
-
-## 3.0.4
-
-### Features
-
-- lint: detect no reachable code
+- discovery server
 
 ## 3.0.2
 
-### Bug Fixes
+### added
 
-- formatter: skip ERROR, handle generic list newline
-- lint: show ERROR, check usage in table assignments
+- q notebook: interrupt cell
 
 ## 3.0.1
 
-### Bug Fixes
+### fixed
 
-- formatter:
-  - format list, dictionary, table
-  - cut line more accurate
+- q notebook: export q cells only
+- q notebook: change to q temporal format
 
 ## 3.0.0
 
-### Features
+### added
 
-- formatter
-- lint
-- add process: migrate to vscode ui, add a preload configuration
-- add discovery server: migrate to vscode ui
-- q notebook: reduce table output rows
-- syntax: allow name.method
+- q notebook
+- server list: reveal an active q connection
+
+## 2.6.5
+
+### fixed
+
+- lang client: roll back lang client to 7.0.0, as 8.0.1 sends did change later causes all other features to fail.
+
+## 2.6.4
+
+### added
+
+- lang server: include symbol as references
+
+## 2.6.3
+
+### fixed
+
+- q view: load null temporal types
+
+## 2.6.2
+
+### fixed
+
+- server explorer: trap error to skip key `.` in a namespace
+- q view: keep current config if append columns
+
+## 2.6.1
+
+### fixed
+
+- server list: keep useTLS when import q server cfg
+
+## 2.6.0
+
+### added
+
+- server explorer: disconnect buttons
+
+## 2.5.9
+
+### fixed
+
+- q grid/view: empty key table returns length error
+
+## 2.5.8
+
+### fixed
+
+- q syntaxes: sort semantic tokens before pushing to builder
+
+## 2.5.7
+
+### removed
+
+- server configuration: socketTimeout and socketNoDelay
+
+### changed
+
+- console size: no need to set \c on server side
+- q syntaxes: fix negative number at start of the line
+
+## 2.5.5
+
+### fixed
+
+- lang server: namespace detection
+
+## 2.5.4
+
+### fixed
+
+- syntaxes: make string token limit to the line
+
+## 2.5.3
+
+### fixed
+
+- lang server: path issue in windows os
+
+## 2.5.1
+
+### added
+
+- add server: TLS option
+
+## 2.5.0
+
+### added
+
+- server explorer: query buttons
+
+## 2.4.8
+
+### added
+
+- query view: rows count in the webview
+
+### removed
+
+- query grid|visualization: q console output for rows count
+
+## 2.4.7
+
+### added
+
+- chart view: base64 PNG chart for the result has the output key and bytes in the output key
+
+## 2.4.6
+
+### fixed
+
+- server explorer: fail to load variables because of .Q.pt
+
+### changed
+
+- q-server-cfg.json: use [env-paths](https://www.npmjs.com/package/env-paths)
+
+## 2.4.5
+
+### added
+
+- command: separator for connecting to a q process
+- server explorer: abort button
+
+### changed
+
+- command: limit query commands to q files
+
+## 2.4.4
+
+### changed
+
+- server explorer: use a different icon for partitioned tables
+
+## 2.4.2
+
+- comment: run comment start with `/<=> process` will connect to the process
+
+## 2.4.1
+
+### fixed
+
+- server explorer: only load columns info for table and skip loading partitioned table preview
+
+## 2.4.0
+
+- query view: use plugin for formatting k temporal type
+
+## 2.3.9
+
+### added
+
+- server list: show socket for quick pickup
+- server explorer: configure to exclude namespaces
+
+## 2.3.7
+
+### fixed
+
+- query view: fix an overwrite issue
+- query grid: fix an overwrite issue
+
+### fixed
+
+- query view: fix an overwrite issue
+- query grid: fix an overwrite issue
+
+## 2.3.6
+
+### added
+
+- commend: query current block
+- commend: send current block to terminal
+- shortcut: query current block (ctrl+e)
+- shortcut: send current block to terminal (ctrl+shift+e)
+
+## 2.3.4
+
+### added
+
+- server explorer: auto refresh configuration and button
+
+## 2.3.1
+
+### added
+
+- lang server: hover for server variables
+
+## 2.2.7
+
+### changed
+
+- add server: use customized authentication, depends on `jshinonome.vscode-q-auth`
+
+## 2.2.6
+
+### changed
+
+- server explorer: list namespace variables only
+
+## 2.2.1
+
+### added
+
+- query console: option to show query
+- query console: option for console size
+
+## 2.1.9
+
+### added
+
+- lang server: analyze \l file(full path)
+
+## 2.1.8
+
+### added
+
+- query view: keep configuration if same columns(schema)
+- query grid: update title / y-axes on input
+
+### fixed
+
+- query view: daylight saving change issue
+- q syntaxes: semantic highlight for default parameters
+
+## 2.1.7
+
+### added
+
+- query view: load content after webview is loaded
+- query grid: load content after webview is loaded
+- add server: load content after webview is loaded
+
+### fixed
+
+- query view: timezone offset(connect to a different timezone remote server)
+
+## 2.1.6
+
+### fixed
+
+- query grid: fix daylight saving change issue
+
+## 2.1.5
+
+### fixed
+
+- add server view: hostname
+
+all notable changes to the "vscode-q" extension will be documented in this file.
+
+## 2.1.4
+
+### added
+
+- add server view
+- q syntaxes: inline attention/todo
+
+## 2.1.3
+
+### changed
+
+- status bar: separate query mode and connection, click to change query mode
+
+### fixed
+
+- q syntaxes: keyword after underscore(\_keyword)
+
+### added
+
+- query grid: show dictionary
+- query view: show dictionary
+
+## 2.1.2
+
+### fixed
+
+- query view: enable edit(copy)
+- query view: set max width
+
+## 2.1.1
+
+### fixed
+
+- q syntaxes: fix '\_' in a variable name
+
+## 2.1.0
+
+### added
+
+- q syntaxes: include '\_' as an operator
+
+### fixed
+
+- lang server: fix to detect inline comment in function
+
+### changed
+
+- query-view: remove moment dependency
+
+## 2.0.9
+
+### added
+
+- q language server: call hierarchy
 
 ## 2.0.8
 
-### Bug Fixes
+### added
 
-- jkdb: ack sync message, skip async message
+- attention and todo tokens for comment, see tips in readme to add colors
+
+### fixed
+
+- query view/grid: round temporal types in c.js to show more accurate datetime
 
 ## 2.0.7
 
-### Features
+### added
 
-- update dependencies
+- server explorer: show table schema
+
+### changed
+
+- query grid: timestamp and timespan only show milliseconds, because javascript cannot show nanoseconds correctly
 
 ## 2.0.6
 
-### Features
+### added
 
-- support additional kuki built in functions
+- lang server: build in functions signatures
 
 ## 2.0.5
 
-### Features
+### added
 
-- support kuki built in functions
+- query grid: polling
+
+### changed
+
+- query grid: allow text selection
 
 ## 2.0.4
 
-### Features
+### changed
 
-- language server: go to imported file
+- query grid: layout of configuration
+- query grid: column order
+- query grid: remove x axes label for scatter
+
+### fixed
+
+- query grid: char column
 
 ## 2.0.3
 
-### Features
+### added
 
-- grid: add histogram, heatmap
+- query grid: scatter
+
+### fixed
+
+- query grid: float null
+
+## 2.0.2
+
+### added
+
+- auto clear output configuration
+
+### fixed
+
+- query grid: char column
+
+## 2.0.1
+
+### added
+
+- query grid: save chart as png
+- query grid: save data as csv
 
 ## 2.0.0
 
-### Features
+### added
 
-- support kuki
+- query grid: chart
 
-## 1.1.9
+## 1.9.10
 
-### Bug Fixes
+### added
 
-- language server: not recognize start of line
+- trigger to pick q process if no active q process
+- auto-completion for local identifier defined in function
 
-## 1.1.8
+### fixed
 
-### Bug Fixes
+- disable parameter semantic token for reserved words
 
-- language server: rewrite call hierarchy logic
+## 1.9.9
 
-## 1.1.7
+### added
 
-### Bug Fixes
+- history view
+  - rerun history
+  - icon to indicate query was success or failed
+- connect q server
 
-- language server: detect inline comment after a newline
+## 1.9.8
 
-## 1.1.6
+### added
 
-### Bug Fixes
+- history view
 
-- run code from terminal
+## 1.9.7
 
-## 1.1.5
+### changed
 
-### Bug Fixes
+- semantic tokens are provided by language server
 
-- fix negative time highlight
+## 1.9.5
 
-## 1.1.4
+### fixed
 
-### Bug Fixes
+- cannot remove server from server list
+- query start with '`' was treated as a symbol
 
-- fail to start language server
+## 1.9.4
 
-## 1.1.3
+### fixed
 
-### Bug Fixes
+- fix 24:mm:ss to 00:mm:ss
 
-- fail to enable TLS
+## 1.9.3
 
-## 1.1.2
+### added
 
-### Features
+- env file path configuration for running q file
+- color key columns in Qurey View and Query Grid
+- update data/time format for Query View to match q format
 
-- q syntax: support multiple lines string
-- discovery server: icon and require authentication option
+### changed
 
-## 1.1.1
+- migrate grid in Query View to use Datagrid
 
-### Bug Fixes
+### fixed
 
-- q notebook: text output duplicates
+- Query View an Query Grid can load data properly for 1st query
+
+## 1.9.2
+
+### added
+
+- error explanation
+
+## 1.9.1
+
+### added
+
+- parse projection
+
+## 1.9.0
+
+### added
+
+- query grid
+
+## 1.8.7
+
+### added
+
+- enable q syntax for q Console of Output
+
+## 1.8.5
+
+### changed
+
+- use tags+label as unique server id
+
+## 1.8.4
+
+### added
+
+- query view: support time, minute, second
+- offset timezone at node-q (treat temporal type in kdb+ as local time)
+
+### removed
+
+- query view: set timezone to UTC (cannot set timezone for graph label)
+
+## 1.8.3
+
+### added
+
+- query view: set timezone to UTC
+- query view: set 7 decimal digits
+
+## 1.8.2
+
+### added
+
+- 'Preview' for tables
+- parameters to autocomplete
+
+## 1.8.0
+
+- 'Run q File in Terminal'
+- send source to current terminal
+
+## 1.7.6
+
+### changed
+
+- enhance semantic to support highlight any `@[tag] [parameter name] [type]`
+
+## 1.7.5
+
+### changed
+
+- Query View uses same theme kind as vscode theme kind(light/dark)
+- enable to set extension configuration for each workspace
+
+## 1.7.4
+
+### added
+
+- add tags(folders) for server list
+- monitor q file changes
+
+## 1.7.3
+
+### changed
+
+- enable to start from directory contains no permission file/sub-directory
+
+## 1.7.2
+
+### added
+
+- support autocomplete for column names
+- enable timeout(server configuration) on kdb+ process
+
+## 1.7.0
+
+### added
+
+- support autocomplete for server variables
+- support signature help for server functions(only for type 100:lambda)
+
+## 1.6.9
+
+### added
+
+- append data type to query view
+
+## 1.6.3
+
+### added
+
+- add signature help
+
+## 1.6.2
+
+### added
+
+- parse namespace(rename won't work)
+
+## 1.6.0
+
+### added
+
+- visualization!!!
+- configuration
+
+### changed
+
+- default mode: query view
+
+## 1.5.3
+
+### added
+
+- rename symbols
+
+## 1.5.2
+
+### added
+
+- query status bar, block query if busy
+- better recognize definition with less semicolons
+
+### removed
+
+- auto insert semicolon ';'
+
+## 1.5.1
+
+### added
+
+- completion for symbols
+
+## 1.5.0
+
+### added
+
+- q language server: go to definition
+- q language server: go to reference
+- q language server: workspace symbol
+- q language server: document highlight
+- q language server: document symbol
+- q language server: completion(include all global namespace variables in src folder)
+- q language server: completion resolve
+
+### changed
+
+- set default conn label
+- change minor issues with semantic parameter highlight
+
+## 1.4.0
+
+### added
+
+- fix issue when query kdb+ version < 3.5, earlier version doesn't have .q.trp yet
+- add q language server
+- formatter: auto insert semicolon ';'
+
+## 1.3.2
+
+### added
+
+- semantic parameter highlight
+
+## 1.3.1
+
+### added
+
+- show warning for lost connection
+- q syntaxes: highlight @p, @r in comments
+- auto append space to close brackets at beginning of line
+
+## 1.3.0
+
+- add q query console(default)
+
+## 1.2.0
+
+### added
+
+- add q server manager
+- add query view
 
 ## 1.1.0
 
-### Features
+### added
 
-- grid: enable pop up for long text column
-- grid: support lambda and projection
+- formatter: automatically add space to start braces on enter
 
-## 1.0.8
+## 1.0.3
 
-### Features
+### added
 
-- discovery server: retain connections and remove processes
-- discovery server: auto refresh discovery server
-- discovery server: auto disconnect prod discovery server
+- snippets: .q.dpft(s), .q.en(s), select, update
 
-## 1.0.6
+### changed
 
-### Bug Fixes
-
-- upgrade jkdb to return _LOST_CONNECTION_ error if lost connection while querying
-
-## 1.0.2
-
-### Features
-
-- q-pro config: q-output.cfg.ignoreNullReturn, Ignore Null Return When Using Non-Console Mode
+- q syntaxes: move '::' to keyword
 
 ## 1.0.0
 
-### pre-release
+### added
+
+- initial release
